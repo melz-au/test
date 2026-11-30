@@ -1,8 +1,11 @@
 import Nav from '../components/Nav'
 import useBodyClass from '../components/useBodyClass'
+import usePageMeta from '../components/usePageMeta'
+import { staticPage } from '../lib/seo'
 
 export default function About() {
   useBodyClass('body-6')
+  usePageMeta(staticPage('/about').title, staticPage('/about').description)
 
   return (
     <>

@@ -89,3 +89,15 @@ and runs `worker/index.ts` for `/api/*` (the blog admin API).
 
 To try the admin page locally, copy `.dev.vars.example` to `.dev.vars`, fill it in, and run
 `npm run preview:worker`. That uses the real GitHub repo, so posts you publish there are real.
+
+## Search engines
+
+- `/sitemap.xml` lists every public page (drafts and hidden case studies are left out), and
+  `/robots.txt` points to it. Both are built automatically, so new posts appear in them after each rebuild.
+- Each page gets its own title and description (from the post's `title` and `summary`, or a case
+  study's title and summary) in the HTML the server sends, so search engines see them without running JavaScript.
+  Titles for the fixed pages (home, about, blog, data map) are in `src/lib/seo.ts`.
+- To get indexed, add the site in [Google Search Console](https://search.google.com/search-console)
+  and submit `<your site address>/sitemap.xml`.
+- If you add a custom domain, set the `SITE_URL` variable (e.g. `https://example.com`) in
+  `wrangler.jsonc` under `vars` so links in the sitemap and pages use it.

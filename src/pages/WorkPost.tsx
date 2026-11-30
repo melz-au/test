@@ -3,10 +3,15 @@ import useBodyClass from '../components/useBodyClass'
 import { renderMarkdown } from '../lib/blog'
 import { getWorkPost, renamedWorkSlugs } from '../lib/work'
 import NotFound from './NotFound'
+import usePageMeta from '../components/usePageMeta'
+import { workSeo } from '../lib/seo'
 
 export default function WorkPost() {
   const { slug = '' } = useParams()
   useBodyClass('body-3')
+  const found = getWorkPost(slug)
+  const seo = found && workSeo(found)
+  usePageMeta(seo?.title, seo?.description)
   if (renamedWorkSlugs[slug]) return <Navigate to={`/work-posts/${renamedWorkSlugs[slug]}`} replace />
   const post = getWorkPost(slug)
   if (!post) return <NotFound />

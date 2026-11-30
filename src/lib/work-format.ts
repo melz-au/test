@@ -141,3 +141,9 @@ export function describeWorkChange(before: WorkPost[], after: WorkPost[]): strin
   const text = parts.join('; ') || 'no changes'
   return `Case studies: ${text}`.slice(0, 200)
 }
+
+/** Old (misspelled) slugs from the Webflow site → current slugs. Old links redirect to the new URL. */
+export const renamedWorkSlugs: Record<string, string> = {
+  'digital-diagnositcs': 'digital-diagnostics',
+  'accenture-multimedia-advertisting-platform': 'accenture-multimedia-advertising-platform',
+}

@@ -3,11 +3,15 @@ import Nav from '../components/Nav'
 import useBodyClass from '../components/useBodyClass'
 import { formatDate, getBlogPost, renderMarkdown } from '../lib/blog'
 import NotFound from './NotFound'
+import usePageMeta from '../components/usePageMeta'
+import { postSeo } from '../lib/seo'
 
 export default function BlogPost() {
   const { slug = '' } = useParams()
   useBodyClass('body-7')
   const post = getBlogPost(slug)
+  const seo = post && postSeo(post)
+  usePageMeta(seo?.title, seo?.description)
   if (!post) return <NotFound />
 
   return (

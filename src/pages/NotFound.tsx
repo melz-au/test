@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import Nav from '../components/Nav'
 import useBodyClass from '../components/useBodyClass'
+import usePageMeta from '../components/usePageMeta'
+import { NOT_FOUND_TITLE } from '../lib/seo'
 
 export default function NotFound() {
   useBodyClass('body-7')
+  usePageMeta(NOT_FOUND_TITLE)
 
   return (
     <>

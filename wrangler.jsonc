@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Must match the Worker's name in the Cloudflare dashboard (Workers & Pages).
-  "name": "test",
+  "name": "flytype",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
@@ -9,8 +9,19 @@
     "binding": "ASSETS",
     // Unknown paths (e.g. /blog/my-post) serve index.html so React Router can handle them.
     "not_found_handling": "single-page-application",
-    // Only API requests run the Worker; everything else is served straight from the static files.
-    "run_worker_first": ["/api/*"]
+    // The Worker runs for the API, the sitemap/robots files and page URLs (to add each page's own
+    // title and description for search engines). Images, scripts etc. are served straight from the files.
+    "run_worker_first": [
+      "/api/*",
+      "/sitemap.xml",
+      "/robots.txt",
+      "/",
+      "/about",
+      "/blog",
+      "/blog/*",
+      "/data-map",
+      "/work-posts/*"
+    ]
   },
   "vars": {
     "GITHUB_REPO": "melz-au/test",

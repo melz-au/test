@@ -6,10 +6,13 @@
 // Secrets (set in the Cloudflare dashboard or with `npx wrangler secret put`):
 //   ADMIN_PASSWORD  password for /admin
 //   GITHUB_TOKEN    fine-grained token with "Contents: read and write" on the repo
-// Vars (wrangler.jsonc): GITHUB_REPO, GITHUB_BRANCH, optional GITHUB_API_URL
+// Vars (wrangler.jsonc): GITHUB_REPO, GITHUB_BRANCH, optional GITHUB_API_URL,
+//   optional SITE_URL (e.g. https://example.com) to use as the canonical address in page links
+//   and the sitemap; without it the address the page was requested on is used.
 
 import { createGitHub, GitHubError } from './github'
 import { parsePost, SLUG_RE, toMarkdown, validatePost, type PostFields } from '../src/lib/post-format'
+import { pageResponse, robotsTxt, sitemapXml } from './seo'
 import { describeWorkChange, normalizeWorkList, serializeWorkList, type WorkPost } from '../src/lib/work-format'
 
 export interface Env {
@@ -19,6 +22,7 @@ export interface Env {
   GITHUB_REPO?: string
   GITHUB_BRANCH?: string
   GITHUB_API_URL?: string
+  SITE_URL?: string
   ADMIN_RATE_LIMITER?: RateLimit
 }
 
@@ -250,6 +254,8 @@ export default {
       }
     }
     if (pathname.startsWith('/api/')) return json({ error: 'Not found.' }, 404)
-    return env.ASSETS.fetch(request)
+    if (pathname === '/sitemap.xml') return sitemapXml(request, env)
+    if (pathname === '/robots.txt') return robotsTxt(request, env)
+    return pageResponse(request, env)
   },
 } satisfies ExportedHandler<Env>
