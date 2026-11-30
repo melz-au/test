@@ -1,8 +1,7 @@
 ---
 title: "Learning in the flow of work: how we built an in-app video library with Canva and Google Text-to-Speech"
-date: 2026-11-30
+date: 2022-12-01
 summary: "How a small product design team with no video budget used Canva, Google Text-to-Speech and Intercom to put short how-to videos right where users needed them."
-draft: true
 ---
 
 Training has a shelf life. People sit through a session before go-live, nod along, and by the time they're using the system for real, most of it is gone. Manuals don't help much either, because nobody opens them in the middle of a busy shift.
