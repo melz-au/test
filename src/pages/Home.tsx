@@ -5,6 +5,8 @@ import ContactForm from '../components/ContactForm'
 import useBodyClass from '../components/useBodyClass'
 import { renderMarkdown } from '../lib/blog'
 import { workPosts } from '../lib/work'
+import usePageMeta from '../components/usePageMeta'
+import { staticPage } from '../lib/seo'
 
 const logos = [
   { src: '/images/logo-accenture.png', alt: 'Accenture' },
@@ -16,6 +18,7 @@ const logos = [
 
 export default function Home() {
   useBodyClass('body-5')
+  usePageMeta(staticPage('/').title, staticPage('/').description)
 
   return (
     <>

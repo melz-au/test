@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Nav from '../components/Nav'
 import useBodyClass from '../components/useBodyClass'
 import { lines, linesAt, roundedPath, routePoints, stationById, stations, type Line, type Station } from '../lib/datamap'
+import usePageMeta from '../components/usePageMeta'
+import { staticPage } from '../lib/seo'
 
 const VIEW_W = 1220
 const VIEW_H = 700
@@ -67,6 +69,7 @@ function LineTip({ line }: { line: Line }) {
 
 export default function DataMap() {
   useBodyClass('body-5')
+  usePageMeta(staticPage('/data-map').title, staticPage('/data-map').description)
   const [paused, setPaused] = useState(prefersReducedMotion)
   const [view, setView] = useState<'map' | 'table'>('map')
   const [isolated, setIsolated] = useState<string | null>(null)
@@ -76,10 +79,6 @@ export default function DataMap() {
   const svgRef = useRef<SVGSVGElement>(null)
   const pathRefs = useRef(new Map<string, SVGPathElement>())
   const packetRefs = useRef(new Map<string, SVGGElement[]>())
-
-  useEffect(() => {
-    document.title = 'Data in motion · Flytype'
-  }, [])
 
   // Move the packets along their lines. Positions are written straight to the DOM each frame
   // so React doesn't re-render 60 times a second.

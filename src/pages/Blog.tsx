@@ -2,9 +2,12 @@ import { Link } from 'react-router-dom'
 import Nav from '../components/Nav'
 import useBodyClass from '../components/useBodyClass'
 import { blogPosts, formatDate } from '../lib/blog'
+import usePageMeta from '../components/usePageMeta'
+import { staticPage } from '../lib/seo'
 
 export default function Blog() {
   useBodyClass('body-7')
+  usePageMeta(staticPage('/blog').title, staticPage('/blog').description)
 
   return (
     <>
